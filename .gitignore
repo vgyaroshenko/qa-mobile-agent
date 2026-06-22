@@ -1,0 +1,47 @@
+# secrets & env
+.env
+# python
+.venv/
+__pycache__/
+# build artifacts — папка в git, файлы сборок нет
+/builds/*.apk
+/builds/*.ipa
+/builds/*.app
+/builds/*.aab
+/builds/*.zip
+
+# evidence — структура папок в git, содержимое нет
+/evidence/screenshots/*
+!/evidence/screenshots/.gitkeep
+/evidence/hierarchy/*
+!/evidence/hierarchy/.gitkeep
+/evidence/logs/*
+!/evidence/logs/.gitkeep
+
+# reports — структура в git, содержимое нет
+/reports/*
+!/reports/.gitkeep
+
+# OS
+.DS_Store
+
+# Machine-specific Claude settings
+.claude/settings.local.json
+
+# App-specific artifacts — данные конкретного приложения, не для git
+/app-model/*.md
+/app-model/screens/*.md
+/dev-resources/TEST_KEYS.md
+/test-cases/*.md
+/test-cases/*/
+/flows/android/*
+!/flows/android/.gitkeep
+/flows/ios/*
+!/flows/ios/.gitkeep
+/flows/common/*
+!/flows/common/.gitkeep
+/bug-reports/drafts/*.md
+/bug-reports/published/*.md
+
+# Binary/presentation files
+*.pptx

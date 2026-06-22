@@ -1,83 +1,83 @@
 ---
 name: jira-integration
-description: Знание о работе с Jira — чтение тикетов (fetch, acceptance criteria) и публикация багов по одобрению. Использовать, когда нужно взять задачу в работу, получить acceptance criteria или (только после одобрения) создать баг в Jira.
+description: Знання про роботу з Jira — читання тикетів (fetch, acceptance criteria) і публікація багів після схвалення. Використовувати, коли потрібно взяти задачу в роботу, отримати acceptance criteria або (лише після схвалення) створити баг у Jira.
 ---
 
 # Jira Integration
 
-Все Jira-операции выполняются через `scripts/jira_cli.py` — минимальный CLI, встроенный в этот репозиторий. Никаких внешних зависимостей кроме `requests` и `python-dotenv` (см. `requirements.txt`).
+Усі Jira-операції виконуються через `scripts/jira_cli.py` — мінімальний CLI, вбудований у цей репозиторій. Жодних зовнішніх залежностей, крім `requests` і `python-dotenv` (див. `requirements.txt`).
 
-Credentials читаются из `.env` в корне репозитория: `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`.
+Credentials читаються з `.env` у корені репозиторію: `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`.
 
-## Первичная настройка (один раз)
+## Початкове налаштування (один раз)
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-## Чтение тикета
+## Читання тикета
 
 ```bash
-.venv/bin/.venv/bin/python scripts/jira_cli.py fetch G0W-123
+.venv/bin/python scripts/jira_cli.py fetch G0W-123
 ```
 
-Вывод содержит: `KEY`, `TYPE`, `STATUS`, `TITLE`, `REPORTER`, `REPORTER_ID`, `DESCRIPTION`, `ACCEPTANCE_CRITERIA`, `COMMENTS`.
+Вивід містить: `KEY`, `TYPE`, `STATUS`, `TITLE`, `REPORTER`, `REPORTER_ID`, `DESCRIPTION`, `ACCEPTANCE_CRITERIA`, `COMMENTS`.
 
-`ACCEPTANCE_CRITERIA` — это **оракул** для `qa-analyst` и `qa-reporter`. Если поле пустое (`Не указано`) — AC не заполнены в Jira; использовать `DESCRIPTION` как оракул.
+`ACCEPTANCE_CRITERIA` — це **оракул** для `qa-analyst` і `qa-reporter`. Якщо поле порожнє (`Не вказано`) — AC не заповнені в Jira; використовувати `DESCRIPTION` як оракул.
 
-> AC читается из `customfield_10016`. Если для проекта G0W это поле другое — AC будет пустым.
+> AC читається з `customfield_10016`. Якщо для проєкту G0W це поле інше — AC буде порожнім.
 
-## Создание бага (только после явного одобрения пользователя)
+## Створення бага (лише після явного схвалення користувача)
 
-Язык для проекта G0W: `--lang RU` (соответствует `ARTIFACT_LANG=ru`).
+Мова для проєкту G0W: `--lang RU` (відповідає `ARTIFACT_LANG=ru`). Змінити відповідно до `ARTIFACT_LANG` у `.env`.
 
 ```bash
 .venv/bin/python scripts/jira_cli.py new-bug \
-  --title "Краткий заголовок до 80 символов" \
+  --title "Короткий заголовок до 80 символів" \
   --lang RU \
   --project G0W << 'EOF'
 ##ENV##
 Платформа: Android / iOS
-Версия билда: <...>
-Устройство: <...>
+Версія білду: <...>
+Пристрій: <...>
 
 ##DESC##
-Описание проблемы.
+Опис проблеми.
 
 ##STEPS##
-1. Шаг первый
-2. Шаг второй
+1. Крок перший
+2. Крок другий
 
 ##EXPECTED##
-- Ожидаемый результат
+- Очікуваний результат
 
 ##ACTUAL##
-- Фактический результат
+- Фактичний результат
 
 ##ADDITIONAL##
-Скриншот: evidence/screenshots/...
+Знімок: evidence/screenshots/...
 View hierarchy: evidence/hierarchy/...
 EOF
 ```
 
-Команда выведет ключ созданного бага (`G0W-NNN`) и ссылку.
+Команда виведе ключ створеного бага (`G0W-NNN`) і посилання.
 
-> Связывание с исходным тикетом: флаг `--related` не предусмотрен в jira_cli.py. Связь "Relates to" проставляется вручную в Jira после публикации.
+> Зв'язування з вихідним тикетом: прапор `--related` не передбачений у jira_cli.py. Зв'язок "Relates to" проставляється вручну в Jira після публікації.
 
-## Прикрепление доказательств
+## Прикріплення доказів
 
 ```bash
 .venv/bin/python scripts/jira_cli.py attach G0W-456 evidence/screenshots/screen.png
 ```
 
-## Добавление комментария
+## Додавання коментаря
 
 ```bash
 .venv/bin/python scripts/jira_cli.py comment G0W-456 << 'EOF'
-Текст комментария
+Текст коментаря
 EOF
 ```
 
-## Барьер записи
+## Бар'єр запису
 
-Операции записи (`new-bug`, `attach`, `comment`) выполнять ТОЛЬКО после явного «да» от пользователя в текущей сессии. Автопубликации нет. `BUG_PUBLISH_MODE` обязан быть `manual_approval`.
+Операції запису (`new-bug`, `attach`, `comment`) виконувати ЛИШЕ після явного «так» від користувача в поточній сесії. Автопублікації немає. `BUG_PUBLISH_MODE` обов'язково `manual_approval`.

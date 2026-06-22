@@ -1,39 +1,39 @@
 # Mobile QA Agent
 
-Автономный мобильный QA-агент (Android + iOS) на базе Claude Code: исследует приложение, проектирует тест-кейсы, пишет и гоняет Maestro-флоу, ретестит дефекты, прогоняет регрессию и готовит баг-репорты с обязательным одобрением человека перед публикацией в Jira.
+Автономний мобільний QA-агент (Android + iOS) на базі Claude Code: досліджує застосунок, проєктує тест-кейси, пише та запускає Maestro-флоу, ретестує дефекти, прогоняє регресію та готує баг-репорти — з обов'язковим схваленням людини перед публікацією в Jira.
 
 **Стек:**
-- [Claude Code](https://claude.ai/code) — мозг агента
-- [Maestro](https://maestro.mobile.dev) — управление устройством и запуск флоу
-- Jira (Atlassian) — трекинг задач и багов
+- [Claude Code](https://claude.ai/code) — мозок агента
+- [Maestro](https://maestro.mobile.dev) — керування пристроєм і запуск флоу
+- Jira (Atlassian) — трекінг задач і багів
 - Python — CLI для Jira API (`scripts/jira_cli.py`)
 
 ---
 
-## Установка
+## Встановлення
 
-### 1. Клонировать репозиторий
+### 1. Клонувати репозиторій
 
 ```bash
 git clone https://github.com/vgyaroshenko/qa-mobile-agent.git
 cd qa-mobile-agent
 ```
 
-### 2. Установить Maestro CLI
+### 2. Встановити Maestro CLI
 
 ```bash
 curl -Ls "https://get.maestro.mobile.dev" | bash
 ```
 
-Проверить установку:
+Перевірити встановлення:
 
 ```bash
 maestro --version
 ```
 
-### 3. Установить Python-зависимости
+### 3. Встановити Python-залежності
 
-Нужен Python 3.9+.
+Потрібен Python 3.9+.
 
 ```bash
 python3 -m venv .venv
@@ -41,38 +41,38 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Настроить окружение
+### 4. Налаштувати оточення
 
 ```bash
 cp .env.example .env
 ```
 
-Открыть `.env` и заполнить:
+Відкрити `.env` і заповнити:
 
-| Переменная | Что заполнить |
+| Змінна | Що заповнити |
 |---|---|
-| `APP_NAME` | Название приложения (используется в артефактах) |
-| `APP_VERSION` | Версия билда (для именования папки скриншотов) |
-| `APP_ID_ANDROID` | Bundle ID Android-приложения (`com.example.app`) |
-| `APP_ID_IOS` | Bundle ID iOS-приложения |
-| `MAESTRO_APP_FILE_ANDROID` | Путь к APK в `builds/` |
-| `MAESTRO_APP_FILE_IOS` | Путь к `.app` или `.ipa` в `builds/` |
-| `ANDROID_DEVICE_ID` | ID эмулятора (`emulator-5554`) |
-| `IOS_DEVICE_ID` | UDID симулятора или `BOOTED` |
+| `APP_NAME` | Назва застосунку (використовується в артефактах) |
+| `APP_VERSION` | Версія білду (для іменування теки зі знімками: `evidence/screenshots/{APP_VERSION}/`) |
+| `APP_ID_ANDROID` | Bundle ID Android-застосунку (`com.example.app`) |
+| `APP_ID_IOS` | Bundle ID iOS-застосунку |
+| `MAESTRO_APP_FILE_ANDROID` | Шлях до APK у `builds/` |
+| `MAESTRO_APP_FILE_IOS` | Шлях до `.app` або `.ipa` у `builds/` |
+| `ANDROID_DEVICE_ID` | ID емулятора (`emulator-5554`) |
+| `IOS_DEVICE_ID` | UDID симулятора або `BOOTED` |
 | `JIRA_BASE_URL` | `https://yourcompany.atlassian.net` |
-| `JIRA_EMAIL` | Email от Jira-аккаунта |
+| `JIRA_EMAIL` | Email від Jira-акаунту |
 | `JIRA_API_TOKEN` | [API-токен Atlassian](https://id.atlassian.com/manage-profile/security/api-tokens) |
-| `JIRA_PROJECT_KEY` | Ключ проекта в Jira (например, `G0W`) |
+| `JIRA_PROJECT_KEY` | Ключ проєкту в Jira (наприклад, `G0W`) |
 
-> `BACKEND_AVAILABLE=false` — режим без бэкенда: доступны exploration и smoke/UI.
-> Переключить в `true` когда бэкенд подключён (разблокирует функциональные тест-кейсы).
+> `BACKEND_AVAILABLE=false` — режим без бекенду: доступні exploration і smoke/UI.
+> Перемкнути на `true`, коли бекенд підключений (розблоковує функціональні тест-кейси).
 
-### 5. Подключить Maestro MCP в Claude Code
+### 5. Підключити Maestro MCP у Claude Code
 
-Файл `.mcp.json` уже настроен. Убедитесь, что `maestro` доступен в `$PATH`, и включите MCP-сервер в Claude Code:
+Файл `.mcp.json` вже налаштований. Переконайтеся, що `maestro` доступний у `$PATH`, і увімкніть MCP-сервер у Claude Code:
 
-- **Через настройки Claude Code:** Settings → MCP Servers → добавить запись из `.mcp.json`
-- **Или** через `~/.claude/settings.json`:
+- **Через налаштування Claude Code:** Settings → MCP Servers → додати запис із `.mcp.json`
+- **Або** через `~/.claude/settings.json`:
 
 ```json
 {
@@ -85,88 +85,96 @@ cp .env.example .env
 }
 ```
 
-### 6. Положить билд приложения
+### 6. Покласти білд застосунку
 
 ```
 builds/
   app-release.apk   ← Android
-  app.app           ← iOS (симулятор) или app.ipa (устройство)
+  app.app           ← iOS (симулятор) або app.ipa (пристрій)
 ```
 
-Папка `builds/` в `.gitignore` — бинарники не попадают в репозиторий.
+Тека `builds/` у `.gitignore` — бінарники не потрапляють у репозиторій.
 
-### 7. Запустить эмулятор/симулятор
+### 7. Додати testID від розробника (опціонально, але рекомендовано)
+
+Якщо розробник надає реєстр testID елементів — покладіть файли в `dev-resources/`. Агент читає цю теку першою і пріоритизує testID з неї над будь-якими іншими селекторами.
+
+Формат файлу довільний (зазвичай markdown-таблиця). Приклад: `dev-resources/TEST_KEYS.md`.
+
+Вміст `dev-resources/` не потрапляє в git (але структура теки зберігається).
+
+### 8. Запустити емулятор/симулятор
 
 **Android:**
 ```bash
-emulator -avd <avd_name>       # или запустить через Android Studio
-adb devices                    # убедиться, что emulator-5554 виден
+emulator -avd <avd_name>       # або запустити через Android Studio
+adb devices                    # переконатись, що emulator-5554 видно
 ```
 
 **iOS:**
 ```bash
 open -a Simulator
-# выбрать нужное устройство и запустить
+# обрати потрібний пристрій і запустити
 ```
 
 ---
 
-## Использование
+## Використання
 
-Открыть папку проекта в Claude Code и запустить нужную команду:
+Відкрити теку проєкту в Claude Code і запустити потрібну команду:
 
-| Команда | Что делает |
+| Команда | Що робить |
 |---|---|
-| `/explore` | Исследует новый билд: обходит все экраны, делает скриншоты, проводит визуальный аудит, генерирует smoke-флоу |
-| `/ticket G0W-123` | Полный QA-цикл по тикету Jira: тест-анализ → флоу → прогон → баг-репорты |
-| `/regression` | Прогоняет стабильный набор флоу из `flows/` |
-| `/retest G0W-123` | Ретестирует задокументированный баг по Jira-ключу |
-| `/visual` | Визуальный UI-аудит по текущим скриншотам |
-| `/visual G0W-123` | Визуальный аудит экранов фичи с тикетом как оракулом |
+| `/explore` | Досліджує новий білд: обходить усі екрани, робить знімки, проводить візуальний аудит, генерує smoke-флоу |
+| `/ticket G0W-123` | Повний QA-цикл за тикетом Jira: тест-аналіз → флоу → прогін → баг-репорти |
+| `/regression` | Прогоняє стабільний набір флоу з `flows/` |
+| `/retest G0W-123` | Ретестує задокументований баг за Jira-ключем |
+| `/visual` | Візуальний UI-аудит за поточними знімками |
+| `/visual G0W-123` | Візуальний аудит екранів фічі з тикетом як оракулом |
 
-**Рекомендуемый старт с новым приложением:**
+**Рекомендований старт із новим застосунком:**
 
 ```
 /explore
 ```
 
-Агент обойдёт все доступные экраны, соберёт модель приложения в `app-model/` и сгенерирует smoke-флоу в `flows/`.
+Агент обійде всі доступні екрани, зберере модель застосунку в `app-model/` і згенерує smoke-флоу в `flows/`.
 
 ---
 
-## Структура проекта
+## Структура проєкту
 
 ```
 .
-├── .env                  ← конфигурация (не в git)
-├── .env.example          ← шаблон конфигурации
-├── .mcp.json             ← конфиг MCP-сервера Maestro
-├── CLAUDE.md             ← инструкции и инварианты агента
+├── .env                  ← конфігурація (не в git)
+├── .env.example          ← шаблон конфігурації
+├── .mcp.json             ← конфіг MCP-сервера Maestro
+├── CLAUDE.md             ← інструкції та інваріанти агента
 ├── .claude/
-│   ├── rules/            ← детальный workflow агента
-│   ├── skills/           ← специализированные скилы (qa-analyst, qa-writer и др.)
-│   └── commands/         ← slash-команды (/explore, /ticket, ...)
-├── dev-resources/        ← testID-реестр от разработчика (не в git)
-├── app-model/            ← карта экранов и селекторов (генерируется агентом, не в git)
-├── test-cases/           ← тест-кейсы (генерируются агентом, не в git)
-├── flows/                ← Maestro YAML-флоу (генерируются агентом, не в git)
-├── evidence/             ← скриншоты, view-hierarchy, логи (не в git)
-├── reports/              ← отчёты прогонов (не в git)
-├── bug-reports/          ← черновики и опубликованные баг-репорты (не в git)
+│   ├── rules/            ← детальний workflow агента
+│   ├── skills/           ← спеціалізовані скіли (qa-analyst, qa-writer тощо)
+│   └── commands/         ← slash-команди (/explore, /ticket, ...)
+├── dev-resources/        ← testID-реєстр від розробника (не в git, але тека є)
+├── app-model/            ← карта екранів і селекторів (генерується агентом, не в git)
+├── test-cases/           ← тест-кейси (генеруються агентом, не в git)
+├── flows/                ← Maestro YAML-флоу (генеруються агентом, не в git)
+├── evidence/             ← знімки екрана, view-hierarchy, логи (не в git)
+├── reports/              ← звіти прогонів (не в git)
+├── bug-reports/          ← чернетки та опубліковані баг-репорти (не в git)
 ├── builds/               ← APK / .app / .ipa (не в git)
 ├── scripts/
-│   └── jira_cli.py       ← CLI для работы с Jira API
+│   └── jira_cli.py       ← CLI для роботи з Jira API
 └── requirements.txt
 ```
 
 ---
 
-## Баг-репорты
+## Баг-репорти
 
-Агент **никогда не публикует баги автоматически**. Сценарий:
+Агент **ніколи не публікує баги автоматично**. Сценарій:
 
-1. Агент находит дефект и создаёт черновик в `bug-reports/drafts/`.
-2. Показывает черновик пользователю.
-3. Публикует в Jira **только после явного «одобряю»** в текущей сессии.
+1. Агент знаходить дефект і створює чернетку в `bug-reports/drafts/`.
+2. Показує чернетку користувачу.
+3. Публікує в Jira **тільки після явного «схвалюю»** у поточній сесії.
 
-Это поведение зафиксировано в `CLAUDE.md` и не зависит от значения `BUG_PUBLISH_MODE`.
+Ця поведінка зафіксована в `CLAUDE.md` і не залежить від значення `BUG_PUBLISH_MODE`.

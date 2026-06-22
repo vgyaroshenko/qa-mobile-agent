@@ -1,6 +1,6 @@
-Запусти QA-пайплайн `/regression` согласно qa-orchestrator и qa-workflow.md.
+Запусти QA-пайплайн `/regression` згідно з qa-orchestrator та qa-workflow.md.
 
-Прогон регрессионного набора флоу из flows/android/ и flows/ios/.
-Не пишет новых тест-кейсов — только гоняет существующие стабильные флоу.
+Прогін регресійного набору флоу з flows/android/ та flows/ios/.
+Не пише нових тест-кейсів — лише прогоняє існуючі стабільні флоу.
 
-Начни с чтения .env, затем следуй пайплайну /regression из qa-workflow.md.
+Починай із читання .env, потім дотримуйся пайплайну /regression з qa-workflow.md.

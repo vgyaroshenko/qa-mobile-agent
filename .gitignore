@@ -42,6 +42,7 @@ __pycache__/
 !/flows/common/.gitkeep
 /bug-reports/drafts/*.md
 /bug-reports/published/*.md
+/bug-reports/archive/*.md
 
 # Binary/presentation files
 *.pptx

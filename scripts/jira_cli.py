@@ -242,7 +242,7 @@ def main():
         )
         sys.exit(1)
 
-    parser = argparse.ArgumentParser(description="Jira CLI — WildSmile QA agent")
+    parser = argparse.ArgumentParser(description="Jira CLI — QA agent")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("fetch", help="Получить данные тикета")

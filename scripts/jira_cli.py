@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal Jira CLI for the WildSmile QA agent.
+"""Minimal Jira CLI for the QA agent.
 
 Reads credentials from .env in the repo root (JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN).
 
